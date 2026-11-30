@@ -110,6 +110,31 @@ def is_guard_node(node: Node) -> bool:
     return False
 
 
+def collect_derived_vars(
+    fn: Function | Modifier,
+    seeds: Iterable[object],
+) -> set[object]:
+    """Compute intra-procedural SlithIR dataflow closure starting from `seeds`.
+
+    Unlike Slither's built-in `is_dependent`, this explicitly propagates taint through
+    mapping/array `Index` operations, struct `Member` accesses, and intermediate
+    `ReferenceVariable` / `TemporaryVariable` nodes.
+    """
+    tainted: set[object] = set(seeds)
+    changed = True
+    while changed:
+        changed = False
+        for node in fn.nodes:
+            for ir in node.irs:
+                lval = getattr(ir, "lvalue", None)
+                if lval is None or lval in tainted:
+                    continue
+                if any(read_var in tainted for read_var in ir.read):
+                    tainted.add(lval)
+                    changed = True
+    return tainted
+
+
 def _node_references_var_or_dependent(
     node: Node,
     target_vars: Iterable[Variable | SolidityVariableComposed],
@@ -120,18 +145,23 @@ def _node_references_var_or_dependent(
     if not targets:
         return False
 
+    tainted: set[object] = (
+        collect_derived_vars(context, targets)
+        if isinstance(context, (Function, Modifier))
+        else set(targets)
+    )
+
     vars_read = list(node.variables_read) + list(node.solidity_variables_read)
     for var in vars_read:
-        if var in targets:
+        if var in tainted:
             return True
         for target in targets:
             if is_dependent(var, target, context):
                 return True
 
-    # Also check SSA/SlithIR reads (important for temporary comparisons & mapping lookups)
     for ir in node.irs:
         for read_var in ir.read:
-            if read_var in targets:
+            if read_var in tainted:
                 return True
             if isinstance(read_var, (Variable, SolidityVariableComposed)):
                 for target in targets:
