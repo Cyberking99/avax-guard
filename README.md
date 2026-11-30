@@ -1,8 +1,11 @@
 # avax-guard
 
 [![CI](https://github.com/Cyberking99/avax-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/Cyberking99/avax-guard/actions/workflows/ci.yml)
+[![Docs](https://github.com/Cyberking99/avax-guard/actions/workflows/docs.yml/badge.svg)](https://cyberking99.github.io/avax-guard/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+
+**Documentation:** [https://cyberking99.github.io/avax-guard/](https://cyberking99.github.io/avax-guard/)
 
 **Avalanche-native static security analyzer for [Slither](https://github.com/crytic/slither)** — purpose-built to catch Avalanche-specific smart contract vulnerabilities across **ICM / Teleporter**, **Avalanche Warp Messaging (AWM)**, **Interchain Token Transfer (ICTT)**, **ACP-99 Validator Managers**, **Subnet-EVM Stateful Precompiles**, and **Granite (`ACP-204` / `P256Verify`)**.
 

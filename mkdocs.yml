@@ -1,0 +1,55 @@
+site_name: avax-guard
+site_description: Avalanche-native static security analyzer for Slither covering ICM/Teleporter, Warp, ICTT, ACP-99, Subnet-EVM precompiles, and Granite ACP-204.
+site_url: https://cyberking99.github.io/avax-guard/
+repo_url: https://github.com/Cyberking99/avax-guard
+repo_name: Cyberking99/avax-guard
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: red
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: red
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Detectors:
+      - Overview & Matrix: detectors/index.md
+      - ICM / Teleporter: detectors/icm-teleporter.md
+      - Warp & Subnet-EVM Precompiles: detectors/warp-and-precompiles.md
+      - Granite ACP-204 (P256Verify): detectors/granite-p256.md
+  - Roadmap: roadmap.md
