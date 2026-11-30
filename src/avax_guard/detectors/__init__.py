@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from slither.detectors.abstract_detector import AbstractDetector
 
-ALL_DETECTORS: list[type[AbstractDetector]] = []
+from avax_guard.detectors.icm_unprotected_receiver import ICMUnprotectedReceiver
 
-__all__ = ["ALL_DETECTORS"]
+ALL_DETECTORS: list[type[AbstractDetector]] = [
+    ICMUnprotectedReceiver,
+]
+
+__all__ = [
+    "ALL_DETECTORS",
+    "ICMUnprotectedReceiver",
+]
