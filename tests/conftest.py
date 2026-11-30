@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +16,13 @@ VULNERABLE_DIR = CONTRACTS_SRC / "vulnerable"
 SAFE_DIR = CONTRACTS_SRC / "safe"
 
 
+def _resolve_solc_binary() -> str:
+    venv_solc = Path(sys.executable).parent / "solc"
+    if venv_solc.exists():
+        return str(venv_solc)
+    return shutil.which("solc") or "solc"
+
+
 def run_detector_on_file(
     sol_path: Path,
     detector_cls: type[AbstractDetector],
@@ -21,6 +30,8 @@ def run_detector_on_file(
     """Run a single Slither detector against a Solidity file and return its results."""
     slither = Slither(
         str(sol_path),
+        solc=_resolve_solc_binary(),
+        compile_force_framework="solc",
         solc_remaps=[f"interfaces/={CONTRACTS_SRC / 'interfaces'}/"],
     )
     slither.register_detector(detector_cls)

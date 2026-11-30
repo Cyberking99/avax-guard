@@ -56,6 +56,15 @@ def extract_constant_int(expr_or_var: object) -> int | None:
     return None
 
 
+def _unwrap_internal_call(call: object) -> Function | None:
+    """Extract the target Function from a Slither internal_calls entry."""
+    if isinstance(call, InternalCall) and isinstance(call.function, Function):
+        return call.function
+    if isinstance(call, Function):
+        return call
+    return None
+
+
 def iter_reachable_functions(
     func: Function,
     visited: set[Function | Modifier] | None = None,
@@ -73,12 +82,14 @@ def iter_reachable_functions(
             visited.add(mod)
             result.append(mod)
             for internal in mod.internal_calls:
-                if isinstance(internal, Function):
-                    result.extend(iter_reachable_functions(internal, visited))
+                target = _unwrap_internal_call(internal)
+                if target is not None:
+                    result.extend(iter_reachable_functions(target, visited))
 
     for internal in func.internal_calls:
-        if isinstance(internal, Function):
-            result.extend(iter_reachable_functions(internal, visited))
+        target = _unwrap_internal_call(internal)
+        if target is not None:
+            result.extend(iter_reachable_functions(target, visited))
 
     return result
 
